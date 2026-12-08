@@ -58,10 +58,8 @@ links:
 #   - date: "2026-11"
 #     text: "One paper accepted to <strong>ACL 2027</strong>."
 news:
-  - date: "2026-11-28"
-    text: "Travelling to Hangzhou for the <strong>Komuna Seminario</strong>, where I will give a talk on NLP for Esperanto."
-  - date: "2026-11-27"
-    text: "Attending the <strong>Virtuala Kongreso</strong> (VK), a virtual Esperanto congress."
+  - date: "2026-11-27 – 28"
+    text: "Attended the <strong>Virtuala Kongreso</strong> (VK) and the <strong>Komuna Seminario</strong> in Hangzhou, where I gave a talk on NLP for Esperanto, a constructed language."
 
 # Your own name, exactly as written in `authors`, is shown in bold.
 me: "Junhong Liang"

@@ -20,10 +20,10 @@ visitor_map_token: "8SKnoEAMNGPFrDF5bGndn-I6iS9GzZ2wRiXAxa2Ueeo"
 bio:
   - >
     Hi, I am <strong>Junhong (Harrison) Liang</strong>, a Ph.D. student in Natural Language
-    Processing at MBZUAI. My research focuses on low-resource languages, multicultural and
-    multimodal NLP, and AI safety. Recently I have been working on cultural alignment of
-    Arabic language models, grammatical error correction with pedagogical feedback, and
-    how LLMs handle closely related languages.
+    Processing at MBZUAI. My research interests are fairness in language technology and,
+    more broadly, any NLP problem that can be solved by drawing on the properties of
+    language itself. Recently I have been working on low-resource languages, grammatical
+    error correction with pedagogical feedback, and how LLMs handle closely related languages.
   - >
     Before MBZUAI, I received my master's degree in Pattern Recognition and Intelligent
     Systems from the Institute of Automation, Chinese Academy of Sciences (中国科学院自动化研究所),
@@ -31,15 +31,13 @@ bio:
     degree in Physics, with a minor in Mathematics, from the University of Chinese Academy of
     Sciences (中国科学院大学).
   - >
-    I am also a passionate foreign-language learner — English, French, Japanese, German and
-    Esperanto so far — and I write about languages, research and life on my
+    I have studied multiple languages, and I write about languages, research and life on my
     <a href="/blog/">blog</a>.
 
 interests:
+  - "Fairness in NLP"
+  - "Linguistically informed NLP"
   - "Low-resource languages"
-  - "Multicultural NLP"
-  - "Multimodality"
-  - "AI safety"
   - "Text & ASR error correction"
 
 links:
@@ -156,7 +154,7 @@ experience:
     place: "MBZUAI"
     logo: /img/logos/mbzuai.png
     period: "2025.08 – Present"
-    detail: "Low-resource NLP, cultural alignment of Arabic language models, and NLP for education."
+    detail: "Fairness in language technology, low-resource NLP, and NLP for education."
   - role: "Multilingual TTS algorithm intern"
     place: "HojoAI, Beijing"
     logo: /img/logos/hojoai.png

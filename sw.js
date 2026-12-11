@@ -132,8 +132,12 @@ self.addEventListener('fetch', event => {
     // If the fetch fails (e.g disconnected), wait for the cache.
     // If there’s nothing in cache, wait for the fetch. 
     // If neither yields a response, return offline pages.
+    // Pages (HTML) are network-first, so an updated page shows on the first load;
+    // the cache is only the fallback when offline. Other assets stay stale-while-revalidate.
     event.respondWith(
-      Promise.race([fetched.catch(_ => cached), cached])
+      (isNavigationReq(event.request)
+        ? fetched.then(resp => resp.ok ? resp : cached.then(c => c || resp)).catch(_ => cached)
+        : Promise.race([fetched.catch(_ => cached), cached]))
         .then(resp => resp || fetched)
         .catch(_ => caches.match('offline.html'))
     );

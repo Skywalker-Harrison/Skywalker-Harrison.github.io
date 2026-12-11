@@ -22,8 +22,9 @@ bio:
     Hi, I am <strong>Junhong (Harrison) Liang</strong>, a Ph.D. student in Natural Language
     Processing at MBZUAI. My research interests are fairness in language technology and,
     more broadly, any NLP problem that can be solved by drawing on the properties of
-    language itself. Recently I have been working on low-resource languages, grammatical
-    error correction with pedagogical feedback, and how LLMs handle closely related languages.
+    language itself. Recently I have been working on low-resource languages, error
+    correction, and the evaluation of LLMs across languages. The languages I have worked
+    with, in published papers, are Chinese, English, Esperanto, Hebrew and Arabic.
   - >
     Before MBZUAI, I received my master's degree in Pattern Recognition and Intelligent
     Systems from the Institute of Automation, Chinese Academy of Sciences (中国科学院自动化研究所),

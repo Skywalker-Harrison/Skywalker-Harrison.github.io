@@ -36,11 +36,11 @@
     </div>
     {% for poem in site.data.poems %}
     <article class="poem" data-lang="{{ poem.lang }}">
-        <h2 lang="{{ poem.lang }}">{{ poem.title }}</h2>
-        {% if poem.author %}<p class="poem-author">{{ poem.author }}</p>{% endif %}
+        <h2 lang="{{ poem.lang }}" dir="auto">{{ poem.title }}</h2>
+        {% if poem.author %}<p class="poem-author"><bdi>{{ poem.author }}</bdi>{% if poem.note %} <span class="poem-note">({{ poem.note }})</span>{% endif %}</p>{% endif %}
         <div class="poem-lines">
             {% for l in poem.lines %}
-            <p class="poem-line{% if l.stanza %} stanza{% endif %}"><span lang="{{ poem.lang }}">{{ l.ruby | default: l.text }}</span>{% if l.en %}<span class="poem-tr" lang="en">{{ l.en }}</span>{% endif %}{% if l.zh %}<span class="poem-tr" lang="zh-Hans">{{ l.zh }}</span>{% endif %}</p>
+            <p class="poem-line{% if l.stanza %} stanza{% endif %}"><span lang="{{ poem.lang }}" dir="auto">{{ l.ruby | default: l.text }}</span>{% if l.en %}<span class="poem-tr" lang="en">{{ l.en }}</span>{% endif %}{% if l.zh %}<span class="poem-tr" lang="zh-Hans">{{ l.zh }}</span>{% endif %}</p>
             {% endfor %}
         </div>
     </article>

@@ -240,3 +240,13 @@
       zh: "我将走得很远，很远，像个波希米亚人，"
     - text: "Par la Nature, — heureux comme avec une femme."
       zh: "走过大自然——幸福得如同有女子相伴。"
+
+# `note` is shown after the author. This poem is still in copyright, so only
+# its opening line is quoted.
+- title: "לְכָל אִישׁ יֵשׁ שֵׁם"
+  author: "Zelda (זלדה) · [以色列] 泽尔达"
+  note: "excerpt · 节选"
+  lang: "he"
+  lines:
+    - text: "לְכׇל אִישׁ יֵשׁ שֵׁם שֶׁנָּתַן לוֹ אֱלוֹהִים וְנָתְנוּ לוֹ אָבִיו וְאִימּוֹ"
+      zh: "每个人都有一个名字，是上帝给他的，也是他的父亲和母亲给他的"

@@ -66,6 +66,18 @@
             {% endif %}
         </section>
 
+        {% if p.featured.size > 0 %}
+        <section id="featured" class="featured">
+            {% for f in p.featured %}
+            <a class="feature" href="{{ f.href | prepend: site.baseurl }}">
+                <span class="feature-label">{{ f.label }}</span>
+                {% if f.text %}<span class="feature-text">{{ f.text }}</span>{% endif %}
+                <span class="feature-go" aria-hidden="true">Read →</span>
+            </a>
+            {% endfor %}
+        </section>
+        {% endif %}
+
         {% if p.publications.size > 0 %}
         {% assign me_bold = p.me | prepend: '<strong>' | append: '</strong>' %}
         <section id="publications">

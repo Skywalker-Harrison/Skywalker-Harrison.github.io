@@ -35,6 +35,12 @@ bio:
     I have studied multiple languages, and I write about languages, research and life on my
     <a href="/blog/">blog</a>.
 
+# Featured links shown between About and Publications. Empty list hides the block.
+featured:
+  - label: "Merry Christmas from Abu Dhabi 🎄"
+    text: "My Christmas greeting for 2026"
+    href: "/christmas-2026/"
+
 interests:
   - "Fairness in NLP"
   - "Linguistically informed NLP"

@@ -1,0 +1,142 @@
+{% assign p = site.data.profile %}<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="{{ page.description | default: page.title }} — {{ p.name }}">
+    <meta name="theme-color" content="#17402c">
+    <title>{{ page.title }} · {{ p.name }}</title>
+    <link rel="icon" type="image/png" href="{{ site.baseurl }}/img/favicon-32.png?v=3">
+    <link rel="shortcut icon" href="{{ site.baseurl }}/img/favicon.ico?v=3">
+    <link rel="apple-touch-icon" href="{{ site.baseurl }}/img/apple-touch-icon.png">
+    <link rel="canonical" href="{{ site.url }}{{ site.baseurl }}{{ page.url }}">
+    <link rel="stylesheet" href="{{ '/css/academic.css' | prepend: site.baseurl }}?v={{ site.time | date: '%s' }}">
+    <link rel="stylesheet" href="{{ '/css/christmas.css' | prepend: site.baseurl }}?v={{ site.time | date: '%s' }}">
+</head>
+<body class="xmas">
+
+<div class="snow" aria-hidden="true">
+    <i style="left:4%;animation-delay:-2s;animation-duration:13s">❄</i>
+    <i style="left:13%;animation-delay:-9s;animation-duration:17s">❅</i>
+    <i style="left:22%;animation-delay:-5s;animation-duration:15s">❆</i>
+    <i style="left:33%;animation-delay:-12s;animation-duration:19s">❄</i>
+    <i style="left:45%;animation-delay:-1s;animation-duration:14s">❅</i>
+    <i style="left:56%;animation-delay:-7s;animation-duration:18s">❄</i>
+    <i style="left:67%;animation-delay:-14s;animation-duration:16s">❆</i>
+    <i style="left:76%;animation-delay:-4s;animation-duration:20s">❄</i>
+    <i style="left:86%;animation-delay:-10s;animation-duration:15s">❅</i>
+    <i style="left:95%;animation-delay:-6s;animation-duration:17s">❆</i>
+</div>
+
+<header class="topbar">
+    <div class="wrap">
+        <a class="brand" href="{{ site.baseurl }}/"><img class="brand-logo" src="{{ site.baseurl }}/img/jl-logo.svg" alt="" width="28" height="28">{{ p.name }}</a>
+        <nav>
+            <a href="{{ site.baseurl }}/#about">About</a>
+            {% if p.publications.size > 0 %}<a href="{{ site.baseurl }}/#publications">Publications</a>{% endif %}
+            <a href="{{ site.baseurl }}/poems/">Poems</a>
+            <a href="{{ site.baseurl }}/blog/">Blog</a>
+        </nav>
+    </div>
+    <div class="garland" aria-hidden="true"></div>
+</header>
+
+<main class="wrap xmas-page">
+    <div class="xmas-controls">
+        <div class="lang-switch" role="group" aria-label="Language · 语言">
+            <button type="button" data-set-lang="en" aria-pressed="true">English</button>
+            <button type="button" data-set-lang="zh" aria-pressed="false">中文</button>
+        </div>
+        <button type="button" class="music" id="music" aria-pressed="false">
+            <span class="music-icon" aria-hidden="true">♪</span>
+            <span data-lang="en">Play Silent Night</span><span data-lang="zh" lang="zh-Hans" hidden>播放《平安夜》</span>
+        </button>
+    </div>
+
+    {{ content }}
+
+    <p class="more"><a href="{{ site.baseurl }}/"><span data-lang="en">← Back to home</span><span data-lang="zh" lang="zh-Hans" hidden>← 返回主页</span></a></p>
+</main>
+
+<footer class="wrap foot">
+    © {{ site.time | date: "%Y" }} {{ p.name }}
+</footer>
+
+<script>
+// Language switch: English by default, Chinese if the browser prefers it; the choice is remembered.
+(function () {
+    var buttons = document.querySelectorAll('[data-set-lang]');
+    function setLang(lang) {
+        document.querySelectorAll('[data-lang]').forEach(function (el) { el.hidden = el.getAttribute('data-lang') !== lang; });
+        buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-set-lang') === lang)); });
+        document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : 'en';
+        var t = document.querySelector('[data-lang="' + lang + '"] h1');
+        if (t) document.title = t.textContent + ' · {{ p.name }}';
+        try { localStorage.setItem('xmas-lang', lang); } catch (e) {}
+    }
+    var lang = null;
+    try { lang = localStorage.getItem('xmas-lang'); } catch (e) {}
+    if (lang !== 'en' && lang !== 'zh') lang = /^zh/i.test(navigator.language || '') ? 'zh' : 'en';
+    buttons.forEach(function (b) { b.addEventListener('click', function () { setLang(b.getAttribute('data-set-lang')); }); });
+    setLang(lang);
+})();
+
+// "Silent Night" (Franz Xaver Gruber, 1818), played as a music box with the Web Audio API.
+// Off by default; it only starts when the visitor presses the button.
+(function () {
+    var btn = document.getElementById('music');
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) { btn.hidden = true; return; }
+    var F = { C3: 130.81, F2: 87.31, G2: 98.0, C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.0,
+              A4: 440.0, B4: 493.88, C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46 };
+    // [note, length in eighth notes], 6/8 time
+    var tune = [['G4',3],['A4',1],['G4',2],['E4',6], ['G4',3],['A4',1],['G4',2],['E4',6],
+                ['D5',4],['D5',2],['B4',6], ['C5',4],['C5',2],['G4',6],
+                ['A4',4],['A4',2],['C5',3],['B4',1],['A4',2], ['G4',3],['A4',1],['G4',2],['E4',6],
+                ['A4',4],['A4',2],['C5',3],['B4',1],['A4',2], ['G4',3],['A4',1],['G4',2],['E4',6],
+                ['D5',4],['D5',2],['F5',3],['D5',1],['B4',2], ['C5',6],['E5',6],
+                ['C5',3],['G4',1],['E4',2],['G4',3],['F4',1],['D4',2], ['C4',12]];
+    var bass = ['C3','C3','C3','C3','G2','G2','C3','C3','F2','F2','C3','C3',
+                'F2','F2','C3','C3','G2','G2','C3','C3','C3','G2','C3','C3'];
+    var EIGHTH = 0.3, BAR = 6 * EIGHTH, GAP = 2.5;
+    var ctx = null, master = null, timer = null, playing = false;
+
+    function bell(freq, t, len, vol) {
+        [[1, vol], [2, vol * 0.25], [3, vol * 0.08]].forEach(function (h) {
+            var o = ctx.createOscillator(), g = ctx.createGain();
+            o.type = 'sine'; o.frequency.value = freq * h[0];
+            g.gain.setValueAtTime(0.0001, t);
+            g.gain.exponentialRampToValueAtTime(h[1], t + 0.01);
+            g.gain.exponentialRampToValueAtTime(0.0001, t + Math.max(len, 0.6) + 0.9);
+            o.connect(g); g.connect(master);
+            o.start(t); o.stop(t + Math.max(len, 0.6) + 1);
+        });
+    }
+    function playOnce() {
+        var t = ctx.currentTime + 0.1, start = t;
+        tune.forEach(function (n) { bell(F[n[0]], t, n[1] * EIGHTH, 0.22); t += n[1] * EIGHTH; });
+        bass.forEach(function (b, i) { bell(F[b], start + i * BAR, BAR, 0.07); });
+        timer = setTimeout(function () { if (playing) playOnce(); }, (t - ctx.currentTime + GAP) * 1000);
+    }
+    function label(on) {
+        btn.setAttribute('aria-pressed', String(on));
+        btn.querySelector('[data-lang="en"]').textContent = on ? 'Stop music' : 'Play Silent Night';
+        btn.querySelector('[data-lang="zh"]').textContent = on ? '停止音乐' : '播放《平安夜》';
+    }
+    function start() {
+        if (!ctx) ctx = new AC();
+        if (ctx.state === 'suspended') ctx.resume();
+        master = ctx.createGain(); master.gain.value = 0.9; master.connect(ctx.destination);
+        playing = true; label(true); playOnce();
+    }
+    function stop() {
+        playing = false; clearTimeout(timer); label(false);
+        var m = master; master = null;
+        if (m) { m.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.15); setTimeout(function () { m.disconnect(); }, 800); }
+    }
+    btn.addEventListener('click', function () { playing ? stop() : start(); });
+})();
+</script>
+
+</body>
+</html>

@@ -37,9 +37,10 @@ bio:
 
 # Featured links shown between About and Publications. Empty list hides the block.
 featured:
-  - label: "Merry Christmas from Abu Dhabi 🎄"
-    text: "My Christmas greeting for 2026"
+  - label: "Merry Christmas from Abu Dhabi"
+    text: "My Christmas greeting for 2026 · 圣诞问候"
     href: "/christmas-2026/"
+    style: "xmas"   # festive look; leave out for a plain card
 
 interests:
   - "Fairness in NLP"
@@ -64,9 +65,10 @@ links:
 # news:
 #   - date: "2026-11"
 #     text: "One paper accepted to <strong>ACL 2027</strong>."
-news:
-  - date: "2026-11-27 – 28"
-    text: "Attended the <strong>Virtuala Kongreso</strong> (VK) and the <strong>Komuna Seminario</strong> in Hangzhou, where I gave a talk on NLP for Esperanto, a constructed language."
+# News is hidden while this list is empty. Earlier item, kept for reference:
+#   - date: "2026-11-27 – 28"
+#     text: "Attended the <strong>Virtuala Kongreso</strong> (VK) and the <strong>Komuna Seminario</strong> in Hangzhou, where I gave a talk on NLP for Esperanto, a constructed language."
+news: []
 
 # Your own name, exactly as written in `authors`, is shown in bold.
 me: "Junhong Liang"

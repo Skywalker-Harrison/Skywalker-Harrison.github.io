@@ -69,7 +69,8 @@
         {% if p.featured.size > 0 %}
         <section id="featured" class="featured">
             {% for f in p.featured %}
-            <a class="feature" href="{{ f.href | prepend: site.baseurl }}">
+            <a class="feature{% if f.style %} feature-{{ f.style }}{% endif %}" href="{{ f.href | prepend: site.baseurl }}">
+                {% if f.style == "xmas" %}<span class="xmas-lights" aria-hidden="true"></span><span class="xmas-tree" aria-hidden="true">🎄</span>{% endif %}
                 <span class="feature-label">{{ f.label }}</span>
                 {% if f.text %}<span class="feature-text">{{ f.text }}</span>{% endif %}
                 <span class="feature-go" aria-hidden="true">Read →</span>

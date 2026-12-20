@@ -1,0 +1,112 @@
+/* Christmas page (layout: christmas). Loaded after academic.css. */
+body.xmas {
+    --bg: #fbf6ec;
+    --surface: #fffdf8;
+    --text: #2b2420;
+    --muted: #6d6258;
+    --line: #e7dccb;
+    --accent: #b3202a;
+    --chip: #f3ead9;
+    --xm-red: #b3202a;
+    --xm-green: #1f5c3a;
+    --xm-gold: #a87a1f;
+    --xm-paper: #fffdf8;
+    --xm-snow: rgba(31, 92, 58, .22);
+}
+@media (prefers-color-scheme: dark) {
+    body.xmas {
+        --bg: #0e1c16;
+        --surface: #132620;
+        --text: #f3ede2;
+        --muted: #b9b0a2;
+        --line: #24392f;
+        --accent: #f07a7a;
+        --chip: #1b3128;
+        --xm-red: #ef6b6b;
+        --xm-green: #7fcf98;
+        --xm-gold: #e9c46a;
+        --xm-paper: #132620;
+        --xm-snow: rgba(255, 255, 255, .55);
+    }
+}
+
+/* string of lights under the top bar */
+.xmas .garland {
+    height: 14px;
+    background:
+        radial-gradient(circle at 14px 6px, #e63946 0 4px, transparent 5px) 0 0 / 84px 14px repeat-x,
+        radial-gradient(circle at 42px 6px, #f4c542 0 4px, transparent 5px) 0 0 / 84px 14px repeat-x,
+        radial-gradient(circle at 70px 6px, #3fbf6f 0 4px, transparent 5px) 0 0 / 84px 14px repeat-x;
+}
+@media (prefers-reduced-motion: no-preference) {
+    .xmas .garland { animation: xmas-twinkle 1.6s steps(2, jump-none) infinite; }
+}
+
+/* falling snow */
+.snow { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+.snow i {
+    position: absolute; top: -40px; font-style: normal; color: var(--xm-snow);
+    font-size: 18px; animation: snowfall linear infinite;
+}
+.snow i:nth-child(even) { font-size: 13px; }
+@keyframes snowfall { to { transform: translate(30px, 110vh) rotate(200deg); } }
+@media (prefers-reduced-motion: reduce) { .snow { display: none; } }
+.xmas .topbar, .xmas-page, .xmas .foot { position: relative; z-index: 1; }
+
+/* the letter */
+.xmas-page { max-width: 720px; padding-top: 36px; padding-bottom: 48px; }
+.xmas-controls { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 26px; }
+.lang-switch { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; background: var(--surface); }
+.lang-switch button, .music {
+    font: inherit; font-size: 14px; cursor: pointer; border-radius: 999px; padding: 4px 14px;
+}
+.lang-switch button { border: 0; background: none; color: var(--muted); }
+.lang-switch button[aria-pressed="true"] { background: var(--xm-green); color: var(--xm-paper); }
+.music { border: 1px solid var(--xm-gold); background: none; color: var(--xm-gold); display: inline-flex; align-items: center; gap: 6px; }
+.music:hover { background: var(--chip); }
+.music[aria-pressed="true"] { background: var(--xm-gold); color: var(--xm-paper); }
+.music-icon { font-size: 16px; line-height: 1; }
+@media (prefers-reduced-motion: no-preference) {
+    .music[aria-pressed="true"] .music-icon { animation: note-bob 1s ease-in-out infinite; }
+}
+@keyframes note-bob { 50% { transform: translateY(-3px); } }
+
+.card {
+    position: relative; background: var(--xm-paper);
+    border: 1px solid var(--line); border-top: 6px solid var(--xm-red);
+    border-radius: 4px 4px 12px 12px; padding: 34px 38px 26px;
+    box-shadow: 0 1px 0 var(--line);
+}
+.card::before {
+    content: "❦"; position: absolute; top: -20px; left: 50%; transform: translateX(-50%);
+    width: 34px; height: 34px; line-height: 32px; text-align: center; border-radius: 50%;
+    background: var(--xm-paper); border: 1px solid var(--line); color: var(--xm-green); font-size: 18px;
+}
+.card h1 {
+    font: 600 30px/1.3 Georgia, "Times New Roman", "Songti SC", serif;
+    color: var(--xm-red); text-align: center; margin: 8px 0 4px;
+}
+.card .sub { text-align: center; color: var(--xm-gold); letter-spacing: .14em; font-size: 13px; text-transform: uppercase; margin: 0 0 28px; }
+.card .sub::before, .card .sub::after { content: "✦"; margin: 0 10px; }
+.card p { margin: 0 0 18px; font-size: 17px; line-height: 1.85; }
+.card[lang="zh-Hans"] p { line-height: 1.95; }
+.card .quote { margin: 4px 0 26px; border-left-color: var(--xm-green); padding-left: 20px; }
+.card .quote p { margin: 0; font-family: Georgia, "Times New Roman", "Songti SC", serif; font-size: 18px; font-style: italic; }
+.card[lang="zh-Hans"] .quote p { font-style: normal; font-family: "Songti SC", "STSong", "Noto Serif CJK SC", serif; }
+.card .quote footer { margin-top: 8px; color: var(--muted); font-size: 14px; }
+.greetings {
+    list-style: none; padding: 18px 0 4px; margin: 10px 0 18px; border-top: 1px dashed var(--line);
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 10px;
+}
+.greetings li {
+    font-weight: 600; font-size: 16px; padding: 3px 14px; border-radius: 999px;
+    background: var(--chip); color: var(--xm-green);
+}
+.greetings li:nth-child(odd) { color: var(--xm-red); }
+.card .thanks { text-align: center; font-family: Georgia, "Times New Roman", "Songti SC", serif; font-size: 20px; color: var(--xm-red); margin: 8px 0 0; }
+.xmas-page .more { margin-top: 30px; }
+
+@media (max-width: 760px) {
+    .card { padding: 30px 20px 22px; }
+    .card h1 { font-size: 25px; }
+}

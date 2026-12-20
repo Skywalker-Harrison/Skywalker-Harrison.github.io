@@ -65,12 +65,12 @@ links:
 # news:
 #   - date: "2026-11"
 #     text: "One paper accepted to <strong>ACL 2027</strong>."
-# News is hidden while this list is empty. Earlier item, kept for reference:
-#   - date: "2026-11-27 – 28"
-#     text: "Attended the <strong>Virtuala Kongreso</strong> (VK) and the <strong>Komuna Seminario</strong> in Hangzhou, where I gave a talk on NLP for Esperanto, a constructed language."
+# News is hidden while this list is empty. Newest first.
 news:
   - date: "2026-12-19"
-    text: "Invited by the <strong>Ĉina Esperanto-Asocio</strong> (China Esperanto Association, 中华全国世界语协会), I gave a talk on how AI understands Esperanto, and how Esperanto understands culture online."
+    text: "Invited by the <strong>Ĉina Esperanto-Ligo</strong> (China Esperanto Association, 中华全国世界语协会), I gave a talk on how AI understands Esperanto, and how Esperanto understands culture online."
+  - date: "2026-11-27 – 28"
+    text: "Attended the <strong>Virtuala Kongreso</strong> (VK) and the <strong>Komuna Seminario</strong> in Hangzhou, where I gave a talk on NLP for Esperanto, a constructed language."
 
 # Your own name, exactly as written in `authors`, is shown in bold.
 me: "Junhong Liang"

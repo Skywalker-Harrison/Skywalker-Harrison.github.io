@@ -37,10 +37,10 @@ bio:
 
 # Featured links shown between About and Publications. Empty list hides the block.
 featured:
-  - label: "Merry Christmas from Abu Dhabi"
-    text: "My Christmas greeting for 2026 · 圣诞问候"
+  - label: "Merry Christmas from Abu Dhabi 🎄"
+    text: "My Christmas greeting for 2026"
     href: "/christmas-2026/"
-    style: "xmas"   # festive look; leave out for a plain card
+    # style: "xmas"   # uncomment for the festive red-and-green card
 
 interests:
   - "Fairness in NLP"

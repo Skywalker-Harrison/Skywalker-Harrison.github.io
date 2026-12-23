@@ -115,18 +115,6 @@ publications:
     links:
       - label: "arXiv"
         href: "https://arxiv.org/abs/2606.05421"
-  - title: "RAIR: Retrieval-Augmented Iterative Refinement for Chinese Spelling Correction"
-    authors: "Junhong Liang, Yu Zhou"
-    venue: "IJCNN 2026"
-    links:
-      - label: "arXiv"
-        href: "https://arxiv.org/abs/2504.18938"
-  - title: "PERL: Pinyin Enhanced Rephrasing Language Model for Chinese ASR N-best Error Correction"
-    authors: "Junhong Liang, Bojun Zhang"
-    venue: "IJCNN 2026"
-    links:
-      - label: "arXiv"
-        href: "https://arxiv.org/abs/2412.03230"
   - title: "A Hybrid Approach towards Chinese Spelling and Splitting Error Correction"
     authors: "Junhong Liang, Junnan Zhu, Feifei Zhai, Nanchang Cheng, Chengqing Zong, Yu Zhou"
     venue: "ECAI 2024"

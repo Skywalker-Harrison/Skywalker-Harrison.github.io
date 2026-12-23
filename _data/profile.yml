@@ -67,6 +67,8 @@ links:
 #     text: "One paper accepted to <strong>ACL 2027</strong>."
 # News is hidden while this list is empty. Newest first.
 news:
+  - date: "2026-12-23"
+    text: "Released <a href=\"https://arxiv.org/abs/2612.35311\"><strong>TOFU: Tokens or Fragments of UTF-8? Inspecting Tokenizer Vocabularies at the Byte Level</strong></a>, a demo submission for inspecting fragment tokens at the byte level."
   - date: "2026-12-19"
     text: "Invited by the <strong>Ĉina Esperanto-Ligo</strong> (China Esperanto Association, 中华全国世界语协会), I gave a talk on how AI understands Esperanto, and how Esperanto understands culture. [<a href=\"https://docs.google.com/presentation/d/1X1HJdmxLZh0_uZjRJAK_Mk93H4vmOFZyh_g6RVk_Yog/edit?usp=sharing\">Slides</a>]"
   - date: "2026-11-27 – 28"

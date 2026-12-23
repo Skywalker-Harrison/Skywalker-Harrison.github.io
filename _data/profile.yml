@@ -78,6 +78,13 @@ news:
 me: "Junhong Liang"
 # `authors`, `note` and `links` are optional.
 publications:
+  - title: "TOFU: Tokens or Fragments of UTF-8? Inspecting Tokenizer Vocabularies at the Byte Level"
+    authors: "Junhong Liang, Ethan Pan, Yizhan Huang, Sanhanat Sivapiromrat, Fajri Koto, Ej Zhou"
+    venue: "arXiv preprint, 2026"
+    note: "Demo"
+    links:
+      - label: "arXiv"
+        href: "https://arxiv.org/abs/2612.35311"
   - title: "When Similar Means Different: Evaluating LLMs on Arabic–Hebrew Cognates"
     authors: "Junhong Liang, Noor Abo Mokh, Bashar Alhafni"
     venue: "EMNLP 2026"

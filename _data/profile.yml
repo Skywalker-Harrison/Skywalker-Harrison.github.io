@@ -203,6 +203,12 @@ teaching:
 
 # Academic service, grouped by year (newest first). Each year lists roles and venues.
 service:
+  - year: "2027"
+    items:
+      - role: "Reviewer"
+        text: "ACL Rolling Review (ARR), January 2027 cycle"
+      - role: "Workshop reviewer"
+        text: "LowResLM 2027"
   - year: "2026"
     items:
       - role: "Reviewer"
